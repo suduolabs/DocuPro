@@ -22,6 +22,20 @@ We were prepping for the final semester exams and oh-gawd! It's a hell to get th
 
 We are open for contribution and issues!
 
+## Development
+
+Linting and formatting use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html):
+
+```sh
+bun install
+bun run lint          # oxlint
+bun run lint:fix      # oxlint --fix
+bun run format        # oxfmt
+bun run format:check  # oxfmt --check
+```
+
+Run `bun run build` to verify a production build. Formatting is checked across the repository; please format only the files you change to avoid unrelated churn.
+
 ---
 
 ## [License](https://creativecommons.org/licenses/by-nc-nd/4.0/)

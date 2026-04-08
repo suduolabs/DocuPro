@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "next-view-transitions";
 import { useEffect } from "react";
 import { BiError } from "react-icons/bi";
 
@@ -24,9 +23,9 @@ export default function Error({
             Error.
           </h1>
 
-            <pre className="lg:text-md mx-2 mt-4 max-h-[500px] overflow-auto rounded-2x p-3 text-xs text-light-error-color opacity-90 md:text-sm dark:text-dark-error-color">
-              <code>Dspace is not available at the moment, try again some time.</code>
-            </pre>
+          <pre className="lg:text-md mx-2 mt-4 max-h-[500px] overflow-auto rounded-2x p-3 text-xs text-light-error-color opacity-90 md:text-sm dark:text-dark-error-color">
+            <code>Dspace is not available at the moment, try again some time.</code>
+          </pre>
 
           <button
             onClick={reset}

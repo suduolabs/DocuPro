@@ -1,13 +1,6 @@
 "use client";
 import { Themes } from "@/misc/theme";
-import React, {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import React, { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
 
 const initialTheme = {
   isDark: true,
@@ -41,51 +34,39 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setIsDark(false);
     }
 
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (event) => {
-        setIsDark(event.matches);
-      });
+    const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const darkModeHandler = (event: MediaQueryListEvent) => {
+      setIsDark(event.matches);
+    };
+    darkModeQuery.addEventListener("change", darkModeHandler);
 
     function keyHandler(key: KeyboardEvent) {
-      if (
-        (key.metaKey || key.ctrlKey) &&
-        key.shiftKey &&
-        key.key.toLowerCase() === "p"
-      )
+      if ((key.metaKey || key.ctrlKey) && key.shiftKey && key.key.toLowerCase() === "p")
         setIsDark((prev) => !prev);
     }
 
     window.addEventListener("keydown", keyHandler);
 
     return () => {
-      window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .removeEventListener("change", (event) => {
-          setIsDark(event.matches);
-        });
+      darkModeQuery.removeEventListener("change", darkModeHandler);
       window.removeEventListener("keydown", keyHandler);
     };
   }, []);
 
   useEffect(() => {
-    const metaTag = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]'
-    );
+    const metaTag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (isDark) {
       document.documentElement.classList.remove("bw");
       document.documentElement.classList.remove("light");
       document.documentElement.classList.add("dark");
       localStorage.setItem("theme", "dark");
-      if (metaTag)
-        metaTag.setAttribute("content", Themes.dark.background.normal);
+      if (metaTag) metaTag.setAttribute("content", Themes.dark.background.normal);
     } else if (isDark === false) {
       document.documentElement.classList.remove("bw");
       document.documentElement.classList.remove("dark");
       document.documentElement.classList.add("light");
       localStorage.setItem("theme", "light");
-      if (metaTag)
-        metaTag.setAttribute("content", Themes.light.background.normal);
+      if (metaTag) metaTag.setAttribute("content", Themes.light.background.normal);
     }
   }, [isDark]);
 
@@ -96,7 +77,5 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return { isDark: isDark || false, toggleTheme };
   }, [isDark]);
 
-  return (
-    <ThemeContext.Provider value={props}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={props}>{children}</ThemeContext.Provider>;
 }
